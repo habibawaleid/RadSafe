@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RADSAFE - Dashboard</title>
+  
+  <!-- استدعاء خط Inter من Google Fonts بكل الأوزان -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- ملفات التنسيق الخاصة بـ RADSAFE -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+
+  <!-- القائمة الجانبية (Sidebar) -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="../assets/icons/logo.svg" alt="" width="28" height="28" onerror="this.style.display='none'">
+      <div class="sidebar-logo-text">
+        <div class="sidebar-logo-title">RADSAFE</div>
+        <div class="sidebar-logo-sub">CT Dose Monitoring</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section-label">WORKSPACE</div>
+
+    <nav class="nav flex-column">
+      <a class="nav-link active" href="dashboard.html">
+        <i class="bi bi-grid"></i>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-link" href="upload.html">
+        <i class="bi bi-upload"></i>
+        <span>Upload / Sync</span>
+      </a>
+      <a class="nav-link" href="patient.html">
+        <i class="bi bi-people"></i>
+        <span>Patients & Exams</span>
+      </a>
+      <a class="nav-link" href="drl.html">
+        <i class="bi bi-hash"></i>
+        <span>DRL Comparison</span>
+      </a>
+      <a class="nav-link" href="reports.html">
+        <i class="bi bi-file-earmark-text"></i>
+        <span>Reports</span>
+      </a>
+    </nav>
+
+    <!-- أسفل القائمة الجانبية -->
+    <div class="sidebar-footer">
+      <div class="hospital-box">
+        <div class="small d-flex align-items-center gap-1" style="color: var(--text-muted); font-size: 11px;">
+          <i class="bi bi-shield-check"></i> Hospital-scoped workspace
+        </div>
+        <div class="fw-semibold small text-white mt-1">Demo Hospital A</div>
+      </div>
+      <div class="px-1" style="font-size: 11px; color: var(--text-muted);">HSP-001 · Medical Physicist</div>
+      <a href="../index.html" onclick="logout()" class="sidebar-logout">
+        <i class="bi bi-person"></i>
+        <span>Profile / Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <div class="main-wrapper">
+    <!-- الشريط العلوي (Topbar) -->
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon-box">
+          <i class="bi bi-shield-check fs-5"></i>
+        </div>
+        <div>
+          <div class="fw-bold small">Demo Hospital A</div>
+          <div style="font-size: 11px; color: var(--text-muted);">Hospital ID: HSP-001</div>
+        </div>
+      </div>
+
+      <div class="manual-badge">● Manual Upload</div>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="text-center">
+          <i class="bi bi-person fs-5" style="color: var(--primary-color);"></i>
+          <div style="font-size: 10px; color: var(--text-muted);">Medical Physicist</div>
+        </div>
+        <div>
+          <div class="fw-bold small">Medical Physicist 1</div>
+          <div style="font-size: 11px; color: var(--text-muted);">User ID: MP-001</div>
+        </div>
+        <i class="bi bi-chevron-down small text-muted ms-1"></i>
+      </div>
+    </header>
+
+    <!-- محتوى الصفحة -->
+    <main class="content-area">
+      <!-- عنوان الصفحة والشارة -->
+      <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+          <h1 class="page-main-title">RADSAFE Dashboard</h1>
+          <p class="small mb-0" style="color: var(--text-muted);">System overview and dose analytics · Demo records only</p>
+        </div>
+        <span class="badge rounded-pill px-3 py-2 d-flex align-items-center gap-1" style="background-color: #eff6ff; color: var(--primary-color); font-weight: 600;">
+          <i class="bi bi-shield-check"></i> HSP-001 data only
+        </span>
+      </div>
+
+      <!-- الصف الأول: 4 كروت الإحصائيات -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-3 col-sm-6">
+          <div class="radsafe-card d-flex flex-column justify-content-between">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="small fw-medium" style="color: var(--text-muted);">Total Patients</div>
+                <h2 class="fw-bold my-2 mb-1">4</h2>
+              </div>
+              <div class="stat-icon-box"><i class="bi bi-people fs-5"></i></div>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">Registered in your hospital</div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="radsafe-card d-flex flex-column justify-content-between">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="small fw-medium" style="color: var(--text-muted);">Total Examinations</div>
+                <h2 class="fw-bold my-2 mb-1">4</h2>
+              </div>
+              <div class="stat-icon-box"><i class="bi bi-file-earmark-text fs-5"></i></div>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">Placeholder examination records</div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="radsafe-card d-flex flex-column justify-content-between">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="small fw-medium" style="color: var(--text-muted);">Processed RDSR Files</div>
+                <h2 class="fw-bold my-2 mb-1">0</h2>
+              </div>
+              <div class="stat-icon-box"><i class="bi bi-upload fs-5"></i></div>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">No processed source reports</div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="radsafe-card d-flex flex-column justify-content-between">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="small fw-medium" style="color: var(--text-muted);">Dose Review Required</div>
+                <h4 class="fw-bold my-2 mb-1" style="color: var(--text-muted);">Not Available</h4>
+              </div>
+              <div class="stat-icon-box"><i class="bi bi-file-earmark-check fs-5"></i></div>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">Defined review checks have not run</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- الصف الثاني: 3 كروت التحليلات -->
+      <div class="row g-3 mb-4">
+        <!-- كارت 1: Examination Distribution -->
+        <div class="col-lg-4">
+          <div class="radsafe-card d-flex flex-column justify-content-between">
+            <div>
+              <h6 class="fw-bold mb-1">Examination Distribution</h6>
+              <p class="small mb-3" style="color: var(--text-muted);">Examinations by body region</p>
+
+              <div class="d-flex justify-content-between py-2 border-bottom small">
+                <span class="fw-medium">Head</span>
+                <span style="color: var(--text-muted);">Not Available</span>
+              </div>
+              <div class="d-flex justify-content-between py-2 border-bottom small">
+                <span class="fw-medium">Chest</span>
+                <span style="color: var(--text-muted);">Not Available</span>
+              </div>
+              <div class="d-flex justify-content-between py-2 border-bottom small">
+                <span class="fw-medium">Abdomen</span>
+                <span style="color: var(--text-muted);">Not Available</span>
+              </div>
+              <div class="d-flex justify-content-between py-2 small">
+                <span class="fw-medium">Pelvis</span>
+                <span style="color: var(--text-muted);">Not Available</span>
+              </div>
+            </div>
+            <p class="mt-4 mb-0" style="font-size: 12px; color: var(--text-muted);">Body-region data has not been extracted.</p>
+          </div>
+        </div>
+
+        <!-- كارت 2: Dose Indicators Overview & DRL Exceedance -->
+        <div class="col-lg-4">
+          <div class="radsafe-card d-flex flex-column justify-content-between">
+            <div>
+              <h6 class="fw-bold mb-1">Dose Indicators Overview</h6>
+              <p class="small mb-2" style="color: var(--text-muted);">Body region / protocol / patient category</p>
+
+              <div class="p-2 rounded mb-3 small" style="background-color: #f1f5f9; color: var(--text-muted);">
+                No processed groups available
+              </div>
+
+              <div class="d-flex justify-content-between py-1 small">
+                <span class="fw-medium">Median CTDIvol (mGy)</span>
+                <span style="color: var(--text-muted);">Not Available</span>
+              </div>
+              <div class="d-flex justify-content-between py-1 small mb-2">
+                <span class="fw-medium">Median DLP (mGy·cm)</span>
+                <span style="color: var(--text-muted);">Not Available</span>
+              </div>
+
+              <div class="small fw-semibold mb-1" style="color: var(--primary-color);">n = 0 eligible examinations</div>
+              <div class="mb-3" style="font-size: 11px; color: var(--text-muted);">No mixed-region or mixed-protocol statistics.</div>
+            </div>
+
+            <!-- صندوق DRL Exceedance Summary -->
+            <div class="p-3 rounded" style="background-color: #f8fafc; border: 1px solid #e2e8f0;">
+              <div class="fw-bold small mb-1">DRL Exceedance Summary</div>
+              <div style="font-size: 11px; color: var(--text-muted);" class="mb-2">Matched groups above selected DRL</div>
+              <div class="row mb-2">
+                <div class="col-6">
+                  <div class="fw-bold small" style="color: var(--text-muted);">Not Available</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">Number of groups</div>
+                </div>
+                <div class="col-6">
+                  <div class="fw-bold small" style="color: var(--text-muted);">Not Available</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">% of matched groups</div>
+                </div>
+              </div>
+              <div class="fw-semibold" style="font-size: 11px;">0 examinations included · No valid comparison</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Insufficient matched data or applicable reference. Optimization benchmark, not a patient dose limit.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- كارت 3: Scanner Comparison -->
+        <div class="col-lg-4">
+          <div class="radsafe-card d-flex flex-column justify-content-between">
+            <div>
+              <h6 class="fw-bold mb-1">Scanner Comparison</h6>
+              <p class="small mb-3" style="color: var(--text-muted);">Matched groups only · Median CTDIvol / DLP</p>
+
+              <div class="d-flex justify-content-between pb-2 border-bottom" style="font-size: 12px; color: var(--text-muted);">
+                <span>Scanner</span>
+                <span>Examinations included</span>
+              </div>
+              <div class="d-flex justify-content-between py-2 small">
+                <span style="color: var(--text-muted);">Not Available</span>
+                <span class="fw-bold">0</span>
+              </div>
+
+              <p class="small mt-3" style="color: var(--text-muted);">Scanner data is not available.</p>
+            </div>
+            <p class="mb-0" style="font-size: 12px; color: var(--text-muted);">Match body region, protocol and patient category before comparing scanner medians.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- الصف الثالث: جدول Recent examinations -->
+      <div class="radsafe-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold mb-0">Recent examinations</h6>
+          <a href="patient.html" class="small fw-semibold text-decoration-none" style="color: var(--primary-color);">View All →</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 small">
+            <thead style="background-color: #f8fafc; color: var(--text-muted);">
+              <tr>
+                <th>Patient ID</th>
+                <th>Examination Date</th>
+                <th>Body Region</th>
+                <th>Scanner</th>
+                <th>Processing Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="recent-exams-tbody">
+              <tr>
+                <td colspan="6" class="text-center py-4 text-muted">No recent examinations loaded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- الفوتر السفلي -->
+    <footer class="page-footer">
+      <span>RADSAFE · CT Dose Monitoring System</span>
+      <span>Demo Hospital A / HSP-001</span>
+    </footer>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>
+
+
+

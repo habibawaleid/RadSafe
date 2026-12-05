@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RADSAFE - User Accounts</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+
+  <style>
+    .admin-sidebar .nav-link.active {
+      background-color: #1e3354 !important;
+      color: #ffffff !important;
+    }
+
+    .admin-topbar-badge {
+      background-color: #edf2f8;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 20px;
+      border-radius: 999px;
+    }
+
+    .btn-primary-radsafe {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 115px;
+      transition: background-color 0.2s;
+    }
+    .btn-primary-radsafe:hover {
+      background-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-cancel-radsafe {
+      background-color: #ffffff;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 24px;
+      min-width: 105px;
+      transition: background-color 0.2s;
+    }
+    .btn-cancel-radsafe:hover {
+      background-color: #f8fafc;
+    }
+
+    .filter-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .filter-input-box {
+      position: relative;
+    }
+    .filter-input-box input {
+      padding-right: 34px;
+      font-size: 13px;
+      border-color: #e2e8f0;
+      border-radius: 8px;
+      height: 38px;
+    }
+    .filter-input-box i {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .filter-select {
+      font-size: 13px;
+      border-color: #e2e8f0;
+      border-radius: 8px;
+      height: 38px;
+      color: var(--text-main);
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 16px;
+      border-radius: 999px;
+      min-width: 78px;
+      text-align: center;
+    }
+    .status-pill.active {
+      background-color: #e6f6ec;
+      color: #15803d;
+    }
+    .status-pill.inactive {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .admin-table thead th {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: #64748b;
+      text-transform: uppercase;
+      border-bottom: 1px solid #eef2f6;
+      padding: 12px 8px;
+      background-color: #f8fafc;
+    }
+
+    .admin-table tbody td {
+      font-size: 13px;
+      color: var(--text-main);
+      padding: 16px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    .action-link {
+      color: var(--primary-color);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      margin-right: 18px;
+      cursor: pointer;
+    }
+    .action-link:hover {
+      text-decoration: underline;
+    }
+    .action-link:last-child {
+      margin-right: 0;
+    }
+
+    /* تنسيق المودال المطابق لفيجما */
+    .radsafe-modal-content {
+      border: none;
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+    }
+
+    .modal-close-square {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .modal-close-square:hover {
+      background-color: #f8fafc;
+    }
+
+    .modal-field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .modal-input {
+      font-size: 13px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text-main);
+    }
+    .modal-input::placeholder {
+      color: #94a3b8;
+    }
+    .modal-input:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(40, 96, 245, 0.1);
+    }
+    .modal-input:disabled,
+    .modal-input[readonly] {
+      background-color: #ffffff;
+      color: #64748b;
+    }
+
+    .modal-input.input-error {
+      border-color: #dc2626 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08) !important;
+    }
+
+    .modal-helper-text {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 5px;
+      display: block;
+    }
+
+    .modal-validation-error {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #dc2626;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .role-radio-box {
+      background-color: #f4f7fb;
+      border-radius: 10px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .role-radio-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #475569;
+      cursor: pointer;
+      margin: 0;
+    }
+    .role-radio-item.selected {
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+    .role-radio-item.selected-dark {
+      color: #0f172a;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- القائمة الجانبية للأدمن -->
+  <aside class="sidebar admin-sidebar">
+    <div class="sidebar-logo">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3L6 8.2V17.5C6 25.3 11.1 32.5 18 34.5C24.9 32.5 30 25.3 30 17.5V8.2L18 3Z" fill="#2860F5"/>
+        <circle cx="18" cy="18" r="5.5" fill="#061428"/>
+      </svg>
+      <div class="sidebar-logo-text">
+        <div class="sidebar-logo-title">RADSAFE</div>
+        <div class="sidebar-logo-sub">CT Dose Monitoring</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section-label">WORKSPACE</div>
+
+    <nav class="nav flex-column">
+      <a class="nav-link" href="admin-dashboard.html">
+        <i class="bi bi-grid"></i>
+        <span>Overview</span>
+      </a>
+      <a class="nav-link active" href="admin-users.html">
+        <i class="bi bi-file-text"></i>
+        <span>User Accounts</span>
+      </a>
+      <a class="nav-link" href="admin-hospitals.html">
+        <i class="bi bi-graph-up"></i>
+        <span>Hospitals</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="pt-3 border-top border-secondary border-opacity-25">
+        <div class="px-2 text-white" style="font-size: 12px; font-weight: 500;">
+          System administration
+        </div>
+        <div class="px-2 mb-3" style="font-size: 11px; color: #94a3b8;">
+          System Admin · ADM-001
+        </div>
+        <a href="../index.html" onclick="localStorage.removeItem('radsafe_user')" class="sidebar-logout">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Sign out</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="fw-bold" style="font-size: 15px; color: var(--text-main);">
+        System Admin Dashboard
+      </div>
+      <div class="admin-topbar-badge">System Admin · ADM-001</div>
+    </header>
+
+    <main class="content-area">
+      <!-- العنوان + زرار Add User -->
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+          <h1 class="page-main-title mb-1">User Accounts</h1>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            Manage authorized users, roles, and hospital-specific access.
+          </p>
+        </div>
+        <button type="button" class="btn-primary-radsafe" onclick="openAddUserModal()">
+          <i class="bi bi-plus-lg"></i>
+          <span>Add User</span>
+        </button>
+      </div>
+
+      <!-- كارت البحث والفلترة -->
+      <div class="radsafe-card mb-4">
+        <div class="row g-3">
+          <div class="col-lg-4">
+            <label class="filter-label">Search by User ID or Name</label>
+            <div class="filter-input-box">
+              <input type="text" id="search-user-input" class="form-control" placeholder="Search User ID or Name">
+              <i class="bi bi-search"></i>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-3">
+            <label class="filter-label">Role</label>
+            <select id="filter-role-select" class="form-select filter-select">
+              <option value="all">All roles</option>
+              <option value="System Admin">System Admin</option>
+              <option value="Medical Physicist">Medical Physicist</option>
+            </select>
+          </div>
+          <div class="col-md-4 col-lg-3">
+            <label class="filter-label">Hospital</label>
+            <select id="filter-hospital-select" class="form-select filter-select">
+              <option value="all">All hospitals</option>
+              <option value="System-wide">System-wide</option>
+              <option value="Demo Hospital A">Demo Hospital A</option>
+              <option value="Demo Hospital B">Demo Hospital B</option>
+            </select>
+          </div>
+          <div class="col-md-4 col-lg-2">
+            <label class="filter-label">Account Status</label>
+            <select id="filter-status-select" class="form-select filter-select">
+              <option value="all">All statuses</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- كارت جدول Authorized accounts -->
+      <div class="radsafe-card mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold mb-0" style="color: var(--text-main);">Authorized accounts</h6>
+          <span id="accounts-summary-top" style="font-size: 12px; color: var(--text-muted);">3 accounts · 3 active</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table admin-table mb-0">
+            <thead>
+              <tr>
+                <th>USER ID</th>
+                <th>FULL NAME</th>
+                <th>ROLE</th>
+                <th>ASSIGNED HOSPITAL</th>
+                <th>ACCOUNT STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body">
+              <!-- يتم ملؤه ديناميكياً -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center pt-3 mt-2 border-top" style="font-size: 11px; color: var(--text-muted);">
+          <span id="accounts-showing-text">Showing 1–3 of 3 accounts</span>
+          <span>Inactive accounts can be reactivated.</span>
+        </div>
+      </div>
+
+      <!-- كارت Hospital-scoped access -->
+      <div class="radsafe-card mb-3">
+        <h6 class="fw-bold mb-2" style="color: var(--text-main);">Hospital-scoped access</h6>
+        <p class="mb-2" style="font-size: 13px; color: var(--text-main);">
+          Each Medical Physicist is assigned to exactly one hospital and can access only that hospital's records.
+        </p>
+        <p class="mb-0" style="font-size: 12px; color: var(--text-muted);">
+          ADM-001 is the only System Admin (System-wide). No public registration or patient accounts.
+        </p>
+      </div>
+
+      <div style="font-size: 11px; color: var(--text-muted);">
+        RADSAFE MVP · 1 System Admin · 2 Medical Physicists · 2 demo hospitals
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       Modal 1: Add User / Edit User
+       ========================================================= -->
+  <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 560px;">
+      <div class="modal-content radsafe-modal-content">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h4 class="fw-bold mb-1" id="userModalTitle" style="font-size: 20px; color: var(--text-main);">Add User</h4>
+            <p class="mb-0" style="font-size: 12px; color: #64748b;">
+              Admin-created access only. No public registration or patient accounts.
+            </p>
+          </div>
+          <button type="button" class="modal-close-square" data-bs-dismiss="modal" aria-label="Close">
+            <i class="bi bi-x-lg" style="font-size: 11px;"></i>
+          </button>
+        </div>
+
+        <form id="userForm" novalidate>
+          <input type="hidden" id="edit-user-index" value="-1">
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label for="modal-user-name" class="modal-field-label">Full Name *</label>
+              <input type="text" id="modal-user-name" class="form-control modal-input" placeholder="Enter full name">
+            </div>
+            <div class="col-md-6">
+              <label for="modal-user-id" class="modal-field-label">User ID *</label>
+              <input type="text" id="modal-user-id" class="form-control modal-input" placeholder="Enter a unique User ID">
+              <span class="modal-helper-text">Unique ID required</span>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="modal-user-email" class="modal-field-label">Email *</label>
+            <input type="email" id="modal-user-email" class="form-control modal-input" placeholder="name@hospital.org">
+            <span class="modal-helper-text">Use a valid, unique email address</span>
+          </div>
+
+          <div class="mb-3">
+            <label class="modal-field-label">Role *</label>
+            <div class="role-radio-box">
+              <label class="role-radio-item" id="label-role-admin">
+                <input type="radio" name="userRoleRadio" value="System Admin" class="form-check-input mt-0">
+                <span>System Admin</span>
+              </label>
+              <label class="role-radio-item selected" id="label-role-physicist">
+                <input type="radio" name="userRoleRadio" value="Medical Physicist" class="form-check-input mt-0" checked>
+                <span>Medical Physicist</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="modal-field-label">Assigned Hospital *</label>
+            <select id="modal-user-hospital-select" class="form-select modal-input">
+              <option value="" selected disabled>Select a hospital</option>
+              <option value="Demo Hospital A">Demo Hospital A</option>
+              <option value="Demo Hospital B">Demo Hospital B</option>
+            </select>
+            <input type="text" id="modal-user-hospital-locked" class="form-control modal-input d-none" value="System-wide — locked" readonly>
+            <span class="modal-helper-text">Required for Medical Physicists. System Admin &rarr; System-wide.</span>
+          </div>
+
+          <div class="mb-4">
+            <label for="modal-user-password" class="modal-field-label">Temporary Password *</label>
+            <input type="text" id="modal-user-password" class="form-control modal-input" placeholder="Enter a temporary password">
+            <span class="modal-helper-text">User ID and email must be unique. Only one System Admin: ADM-001.</span>
+            <span id="modal-validation-msg" class="modal-validation-error d-none">
+              Complete required fields. User ID and email must be unique.
+            </span>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center pt-2">
+            <span style="font-size: 11px; color: #64748b;">* Required fields</span>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-cancel-radsafe" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn-primary-radsafe" id="userModalSubmitBtn">Create Account</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       Modal 2: حماية ADM-001 (ADM-001 must remain active)
+       ========================================================= -->
+  <div class="modal fade" id="adminLockModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+      <div class="modal-content radsafe-modal-content">
+        <h4 class="fw-bold mb-3" style="font-size: 20px; color: var(--text-main);">
+          ADM-001 must remain active
+        </h4>
+        <p class="mb-4" style="font-size: 13px; color: #64748b; line-height: 1.6;">
+          RADSAFE has one System Admin. This account cannot be deactivated, so administration access is retained.
+        </p>
+        <div class="d-flex justify-content-end gap-2 pt-2">
+          <button type="button" class="btn-cancel-radsafe" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn-primary-radsafe" data-bs-dismiss="modal">Understood</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       Modal 3: تأكيد Deactivate / Reactivate
+       ========================================================= -->
+  <div class="modal fade" id="confirmStatusModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+      <div class="modal-content radsafe-modal-content">
+        <h4 class="fw-bold mb-3" id="confirmStatusTitle" style="font-size: 20px; color: var(--text-main);">
+          Deactivate MP-001?
+        </h4>
+        <p class="mb-4" id="confirmStatusBody" style="font-size: 13px; color: #64748b; line-height: 1.6;">
+          This account will lose sign-in access. Its hospital assignment and examination records will be retained.
+        </p>
+        <div class="d-flex justify-content-end gap-2 pt-2">
+          <button type="button" class="btn-cancel-radsafe" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn-primary-radsafe" id="confirmStatusActionBtn">Deactivate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       Modal 4: تأكيد النجاح (Account updated)
+       ========================================================= -->
+  <div class="modal fade" id="accountUpdatedModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+      <div class="modal-content radsafe-modal-content">
+        <h4 class="fw-bold mb-3" style="font-size: 20px; color: var(--text-main);">
+          Account updated
+        </h4>
+        <p class="mb-4" id="accountUpdatedBody" style="font-size: 13px; color: #64748b; line-height: 1.6;">
+          MP-001 deactivated. Hospital assignment and records retained.
+        </p>
+        <div class="d-flex justify-content-end pt-2">
+          <button type="button" class="btn-primary-radsafe" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       Modal 5: Reset Password
+       ========================================================= -->
+  <div class="modal fade" id="resetPassModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
+      <div class="modal-content radsafe-modal-content">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <h5 class="fw-bold mb-0" style="font-size: 18px;">Reset Password</h5>
+          <button type="button" class="modal-close-square" data-bs-dismiss="modal" aria-label="Close">
+            <i class="bi bi-x-lg" style="font-size: 11px;"></i>
+          </button>
+        </div>
+        <p class="small text-muted mb-3" id="reset-pass-desc">Temporary password generated for user:</p>
+        <input type="text" id="temp-pass-input" class="form-control modal-input fw-bold text-primary mb-4" readonly>
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn-cancel-radsafe" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn-primary-radsafe" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/admin-users.js"></script>
+
+</body>
+</html>

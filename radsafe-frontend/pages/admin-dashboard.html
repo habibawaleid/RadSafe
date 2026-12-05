@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RADSAFE - System Admin Dashboard</title>
+  
+  <!-- استدعاء خط Inter من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- ملفات التنسيق الخاصة بـ RADSAFE -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+
+  <style>
+    /* تخصيص شكل العنصر النشط في قائمة الأدمن كما في فيجما */
+    .admin-sidebar .nav-link.active {
+      background-color: #1e3354 !important;
+      color: #ffffff !important;
+    }
+
+    .admin-topbar-badge {
+      background-color: #edf2f8;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 20px;
+      border-radius: 999px;
+    }
+
+    .admin-stat-num {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 12px 0 14px;
+    }
+
+    .amber-pill {
+      display: inline-block;
+      background-color: #fdf0df;
+      color: #b45309;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .status-active-pill {
+      display: inline-block;
+      background-color: #e6f6ec;
+      color: #15803d;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      min-width: 96px;
+      text-align: left;
+    }
+
+    .admin-table thead th {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: #64748b;
+      text-transform: uppercase;
+      border-bottom: 1px solid #eef2f6;
+      padding-bottom: 12px;
+      background: transparent;
+    }
+
+    .admin-table tbody td {
+      font-size: 13px;
+      color: var(--text-main);
+      padding: 16px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    .admin-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- القائمة الجانبية الخاصة بالأدمن (Admin Sidebar) -->
+  <aside class="sidebar admin-sidebar">
+    <div class="sidebar-logo">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3L6 8.2V17.5C6 25.3 11.1 32.5 18 34.5C24.9 32.5 30 25.3 30 17.5V8.2L18 3Z" fill="#2860F5"/>
+        <circle cx="18" cy="18" r="5.5" fill="#061428"/>
+      </svg>
+      <div class="sidebar-logo-text">
+        <div class="sidebar-logo-title">RADSAFE</div>
+        <div class="sidebar-logo-sub">CT Dose Monitoring</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section-label">WORKSPACE</div>
+
+    <nav class="nav flex-column">
+      <a class="nav-link active" href="admin-dashboard.html">
+        <i class="bi bi-grid"></i>
+        <span>Overview</span>
+      </a>
+      <a class="nav-link" href="admin-users.html">
+        <i class="bi bi-file-text"></i>
+        <span>User Accounts</span>
+      </a>
+      <a class="nav-link" href="admin-hospitals.html">
+        <i class="bi bi-graph-up"></i>
+        <span>Hospitals</span>
+      </a>
+    </nav>
+
+    <!-- أسفل القائمة الجانبية -->
+    <div class="sidebar-footer">
+      <div class="pt-3 border-top border-secondary border-opacity-25">
+        <div class="px-2 text-white" style="font-size: 12px; font-weight: 500;">
+          System administration
+        </div>
+        <div class="px-2 mb-3" style="font-size: 11px; color: #94a3b8;">
+          System Admin · ADM-001
+        </div>
+        <a href="../index.html" onclick="localStorage.removeItem('radsafe_user')" class="sidebar-logout">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Sign out</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <div class="main-wrapper">
+    <!-- الشريط العلوي (Topbar) -->
+    <header class="topbar">
+      <div class="fw-bold" style="font-size: 15px; color: var(--text-main);">
+        System Admin Dashboard
+      </div>
+      <div class="admin-topbar-badge">System Admin · ADM-001</div>
+    </header>
+
+    <!-- محتوى الصفحة -->
+    <main class="content-area">
+      <!-- العنوان الرئيسي -->
+      <div class="mb-4">
+        <h1 class="page-main-title mb-1">Overview</h1>
+        <p class="small mb-0" style="color: var(--text-muted);">
+          Manage authorized accounts and monitor the RADSAFE demo setup.
+        </p>
+      </div>
+
+      <!-- صف الكروت الإحصائية الأربعة -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-6 col-xl-3">
+          <div class="radsafe-card h-100">
+            <div class="small fw-medium" style="color: var(--text-muted);">Demo Hospitals</div>
+            <div class="admin-stat-num" style="color: var(--primary-color);">2</div>
+            <div style="font-size: 12px; color: var(--text-muted);">Demo Hospital A & Demo Hospital B</div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <div class="radsafe-card h-100">
+            <div class="small fw-medium" style="color: var(--text-muted);">Authorized Accounts</div>
+            <div class="admin-stat-num" style="color: var(--primary-color);">3</div>
+            <div style="font-size: 12px; color: var(--text-muted);">One admin · Two medical physicists</div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <div class="radsafe-card h-100">
+            <div class="small fw-medium" style="color: var(--text-muted);">System Admins</div>
+            <div class="admin-stat-num" style="color: #b45309;">1</div>
+            <div style="font-size: 12px; color: var(--text-muted);">ADM-001 · System administration</div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <div class="radsafe-card h-100">
+            <div class="small fw-medium" style="color: var(--text-muted);">Medical Physicists</div>
+            <div class="admin-stat-num" style="color: #15803d;">2</div>
+            <div style="font-size: 12px; color: var(--text-muted);">MP-001 & MP-002</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- صف System Status و Authorized Access -->
+      <div class="row g-3 mb-4">
+        <div class="col-lg-8">
+          <div class="radsafe-card h-100">
+            <h6 class="fw-bold mb-4" style="color: var(--text-main);">System Status</h6>
+            <div class="fw-bold mb-2" style="font-size: 14px; color: var(--text-main);">
+              RADSAFE MVP environment is configured.
+            </div>
+            <p class="mb-0" style="font-size: 13px; color: var(--text-muted);">
+              RDSR processing statistics will become available after verified files are successfully processed.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="radsafe-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <h6 class="fw-bold mb-3" style="color: var(--text-main);">Authorized Access</h6>
+              <div class="mb-3">
+                <span class="amber-pill">3 active accounts.</span>
+              </div>
+              <p class="mb-4" style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+                Access is restricted to System Admins and assigned Medical Physicists.
+              </p>
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted);">
+              No public registration or patient login.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- جدول Demo User Accounts -->
+      <div class="radsafe-card mb-3">
+        <h6 class="fw-bold mb-4" style="color: var(--text-main);">Demo User Accounts</h6>
+        <div class="table-responsive">
+          <table class="table admin-table mb-0">
+            <thead>
+              <tr>
+                <th>ACCOUNT ID</th>
+                <th>ROLE</th>
+                <th>HOSPITAL</th>
+                <th>ACCESS</th>
+                <th>SCOPE</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">ADM-001</td>
+                <td>System Admin</td>
+                <td>System-wide</td>
+                <td>Authorized</td>
+                <td>System-wide</td>
+                <td><span class="status-active-pill">Active</span></td>
+              </tr>
+              <tr>
+                <td class="fw-bold">MP-001</td>
+                <td>Medical Physicist 1</td>
+                <td>Demo Hospital A</td>
+                <td>Authorized</td>
+                <td>Hospital A</td>
+                <td><span class="status-active-pill">Active</span></td>
+              </tr>
+              <tr>
+                <td class="fw-bold">MP-002</td>
+                <td>Medical Physicist 2</td>
+                <td>Demo Hospital B</td>
+                <td>Authorized</td>
+                <td>Hospital B</td>
+                <td><span class="status-active-pill">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- السطر التوضيحي السفلي -->
+      <div style="font-size: 11px; color: var(--text-muted);">
+        Demo setup · Three authorized accounts · Two demo hospitals
+      </div>
+    </main>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RADSAFE - Login</title>
+  
+  <!-- استدعاء خط Inter من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- ملف المتغيرات الخاص بـ RADSAFE -->
+  <link rel="stylesheet" href="css/variables.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #f8fafc;
+      color: var(--text-main);
+    }
+    .login-split-wrapper {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+    /* =========================================
+       النصف الأيسر (Dark Navy + CT Scanner Visual)
+       ========================================= */
+    .login-left-panel {
+      width: 50%;
+      background-color: #061428;
+      background-image: 
+        linear-gradient(180deg, rgba(6, 20, 40, 0.88) 0%, rgba(10, 27, 54, 0.35) 50%, rgba(6, 20, 40, 0.92) 100%),
+        url('assets/images/ct-scanner.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #ffffff;
+      padding: 40px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+    .brand-subtitle {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .hero-headline-block {
+      margin-top: 36px;
+    }
+    .hero-headline-block h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .hero-headline-block p {
+      font-size: 15px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      max-width: 340px;
+      margin: 0;
+    }
+    .dose-pill {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .bottom-feature-block h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+    .bottom-feature-block p {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 28px;
+    }
+    .left-footer-note {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+    /* =========================================
+       النصف الأيمن (Login Card)
+       ========================================= */
+    .login-right-panel {
+      width: 50%;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+    .login-card {
+      background-color: #ffffff;
+      border: 1px solid #eef2f6;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+      padding: 44px 40px;
+      width: 100%;
+      max-width: 440px;
+    }
+    .form-label-custom {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .input-group-custom {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon-left {
+      position: absolute;
+      left: 14px;
+      color: #94a3b8;
+      font-size: 15px;
+      pointer-events: none;
+    }
+    .input-icon-right {
+      position: absolute;
+      right: 14px;
+      color: #94a3b8;
+      font-size: 15px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .input-icon-right:hover {
+      color: var(--primary-color);
+    }
+    .login-input {
+      width: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 40px;
+      font-size: 13px;
+      color: var(--text-main);
+      background-color: #ffffff;
+      transition: all 0.2s;
+    }
+    .login-input::placeholder {
+      color: #94a3b8;
+    }
+    .login-input:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(40, 96, 245, 0.12);
+      outline: none;
+    }
+    /* إخفاء أيقونة العين الافتراضية في متصفح Edge / IE */
+    input[type="password"]::-ms-reveal,
+    input[type="password"]::-ms-clear {
+      display: none;
+    }
+    /* حالة الخطأ للحقلين (Invalid Login) */
+    .login-input.input-error {
+      border-color: #dc2626 !important;
+      box-shadow: none !important;
+    }
+    .login-error-banner {
+      background-color: #fef2f2;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #dc2626;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .btn-login-submit {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background-color 0.2s;
+      cursor: pointer;
+    }
+    .btn-login-submit:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn-login-submit i {
+      position: absolute;
+      right: 20px;
+      font-size: 16px;
+    }
+    .right-bottom-meta {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 2;
+    }
+    @media (max-width: 991px) {
+      .login-left-panel {
+        display: none;
+      }
+      .login-right-panel {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-split-wrapper">
+    <!-- النصف الأيسر -->
+    <section class="login-left-panel">
+      <div>
+        <!-- اللوجو العلوي -->
+        <div class="brand-header">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 3L6 8.2V17.5C6 25.3 11.1 32.5 18 34.5C24.9 32.5 30 25.3 30 17.5V8.2L18 3Z" fill="#2860F5"/>
+            <circle cx="18" cy="18" r="5.5" fill="#061428"/>
+          </svg>
+          <div>
+            <div class="brand-title">RADSAFE</div>
+            <div class="brand-subtitle">CT Dose Monitoring</div>
+          </div>
+        </div>
+        <!-- العنوان الترحيبي -->
+        <div class="hero-headline-block">
+          <h1>Clarity in every dose.</h1>
+          <p>Purpose-built for the physicists behind safer CT imaging.</p>
+        </div>
+      </div>
+      <!-- الجزء السفلي -->
+      <div>
+        <div class="bottom-feature-block">
+          <span class="dose-pill">DOSE INTELLIGENCE</span>
+          <h2>From RDSR to meaningful insight.</h2>
+          <p>Monitor radiation exposure. Make informed decisions.</p>
+        </div>
+        <div class="left-footer-note">RADSAFE / CT DOSE MONITORING SYSTEM</div>
+      </div>
+    </section>
+    <!-- النصف الأيمن -->
+    <section class="login-right-panel">
+      <div class="login-card">
+        <!-- لوجو الكارت -->
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 3L6 8.2V17.5C6 25.3 11.1 32.5 18 34.5C24.9 32.5 30 25.3 30 17.5V8.2L18 3Z" fill="#2860F5"/>
+            <circle cx="18" cy="18" r="5.5" fill="#FFFFFF"/>
+          </svg>
+          <div>
+            <div class="fw-bold" style="font-size: 16px; color: var(--text-main); line-height: 1.1;">RADSAFE</div>
+            <div style="font-size: 10px; color: var(--text-muted);">CT Dose Monitoring</div>
+          </div>
+        </div>
+        <!-- عنوان الكارت -->
+        <h3 class="fw-bold mb-1" style="font-size: 22px; color: var(--text-main);">Welcome to RADSAFE</h3>
+        <p class="mb-4" style="font-size: 13px; color: var(--text-muted);">CT Radiation Dose Monitoring & Analysis</p>
+        <!-- فورم تسجيل الدخول -->
+        <form id="login-form" novalidate>
+          <div class="mb-3">
+            <label for="login-email" class="form-label-custom">Email Address</label>
+            <div class="input-group-custom">
+              <i class="bi bi-envelope input-icon-left"></i>
+              <input type="email" id="login-email" class="login-input" placeholder="name@hospital.org" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="login-password" class="form-label-custom">Password</label>
+            <div class="input-group-custom">
+              <i class="bi bi-lock input-icon-left"></i>
+              <input type="password" id="login-password" class="login-input" placeholder="Enter your password" required>
+              <button type="button" class="input-icon-right" id="toggle-password-btn" aria-label="Show password">
+                <i class="bi bi-eye" id="toggle-password-icon"></i>
+              </button>
+            </div>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <input type="checkbox" class="form-check-input mt-0 me-2" id="remember-me" style="cursor: pointer;">
+            <label for="remember-me" style="font-size: 12px; color: var(--text-muted); cursor: pointer;">Remember Me</label>
+          </div>
+          <!-- رسالة الخطأ الحمراء (Invalid Login) -->
+          <div id="login-error-banner" class="login-error-banner d-none" role="alert">
+            <i class="bi bi-exclamation-circle"></i>
+            <span>Email or password is incorrect. Please try again.</span>
+          </div>
+          <button type="submit" class="btn-login-submit mb-3">
+            <span>Login</span>
+            <i class="bi bi-arrow-right"></i>
+          </button>
+          <div class="text-center" style="font-size: 11px; color: var(--text-muted);">
+            <i class="bi bi-shield-check me-1"></i> System Admins & Medical Physicists only
+          </div>
+        </form>
+      </div>
+      <!-- النصوص السفلية خارج الكارت -->
+      <div class="right-bottom-meta">
+        <div>Access is provisioned by your hospital administrator.</div>
+        <div>© 2026 RADSAFE. All rights reserved.</div>
+      </div>
+    </section>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

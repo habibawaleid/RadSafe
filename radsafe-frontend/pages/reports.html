@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RADSAFE - Reports</title>
+  
+  <!-- استدعاء خط Inter من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- ملفات التنسيق الخاصة بـ RADSAFE -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+
+  <style>
+    .btn-preview-top {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: var(--primary-color);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 22px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .btn-preview-top:hover {
+      background-color: #eff6ff;
+      border-color: var(--primary-color);
+    }
+
+    /* كروت اختيار نوع التقرير الثلاثة */
+    .report-type-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background-color: #ffffff;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      height: 100%;
+    }
+    .report-type-card:hover {
+      border-color: #93c5fd;
+    }
+    .report-type-card.selected {
+      background-color: #eff6ff;
+      border: 1px solid #93c5fd;
+    }
+
+    .report-field-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .report-field-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-main);
+      padding: 9px 14px;
+      background-color: #ffffff;
+    }
+
+    .report-field-box.soft-blue-box {
+      background-color: #f4f7fc;
+      border-color: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .report-field-box.muted-box {
+      color: var(--text-muted);
+      background-color: #fafcff;
+    }
+
+    .btn-generate-preview {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 11px 28px;
+      transition: background-color 0.2s;
+    }
+    .btn-generate-preview:hover {
+      background-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-select-eligible {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .btn-select-eligible:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    .summary-strip-box {
+      background-color: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+
+    .demo-banner {
+      background-color: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- القائمة الجانبية (Sidebar) -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="../assets/icons/logo.svg" alt="" width="28" height="28" onerror="this.style.display='none'">
+      <div class="sidebar-logo-text">
+        <div class="sidebar-logo-title">RADSAFE</div>
+        <div class="sidebar-logo-sub">CT Dose Monitoring</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section-label">WORKSPACE</div>
+
+    <nav class="nav flex-column">
+      <a class="nav-link" href="dashboard.html">
+        <i class="bi bi-grid"></i>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-link" href="upload.html">
+        <i class="bi bi-upload"></i>
+        <span>Upload / Sync</span>
+      </a>
+      <a class="nav-link" href="patient.html">
+        <i class="bi bi-people"></i>
+        <span>Patients & Exams</span>
+      </a>
+      <a class="nav-link" href="drl.html">
+        <i class="bi bi-hash"></i>
+        <span>DRL Comparison</span>
+      </a>
+      <a class="nav-link active" href="reports.html">
+        <i class="bi bi-file-earmark-text"></i>
+        <span>Reports</span>
+      </a>
+    </nav>
+
+    <!-- أسفل القائمة الجانبية -->
+    <div class="sidebar-footer">
+      <div class="hospital-box">
+        <div class="small d-flex align-items-center gap-1" style="color: var(--text-muted); font-size: 11px;">
+          <i class="bi bi-shield-check"></i> Hospital-scoped workspace
+        </div>
+        <div class="fw-semibold small text-white mt-1">Demo Hospital A</div>
+      </div>
+      <div class="px-1" style="font-size: 11px; color: var(--text-muted);">HSP-001 · Medical Physicist</div>
+      <a href="../index.html" onclick="logout()" class="sidebar-logout">
+        <i class="bi bi-person"></i>
+        <span>Profile / Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <div class="main-wrapper">
+    <!-- الشريط العلوي (Topbar) -->
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon-box">
+          <i class="bi bi-shield-check fs-5"></i>
+        </div>
+        <div>
+          <div class="fw-bold small">Demo Hospital A</div>
+          <div style="font-size: 11px; color: var(--text-muted);">Hospital ID: HSP-001</div>
+        </div>
+      </div>
+
+      <div class="manual-badge">● Manual Upload</div>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="text-center">
+          <i class="bi bi-person fs-5" style="color: var(--primary-color);"></i>
+          <div style="font-size: 10px; color: var(--text-muted);">Medical Physicist</div>
+        </div>
+        <div>
+          <div class="fw-bold small">Medical Physicist 1</div>
+          <div style="font-size: 11px; color: var(--text-muted);">User ID: MP-001</div>
+        </div>
+        <i class="bi bi-chevron-down small text-muted ms-1"></i>
+      </div>
+    </header>
+
+    <!-- محتوى الصفحة -->
+    <main class="content-area">
+      <!-- عنوان الصفحة وزرار المعاينة العلوي -->
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+        <div>
+          <h1 class="page-main-title mb-1">Reports</h1>
+          <p class="small mb-0" style="color: var(--text-muted);">Configure and preview reports for your assigned hospital.</p>
+        </div>
+        <button type="button" class="btn-preview-top" onclick="openReportPreview()">
+          Preview report
+        </button>
+      </div>
+
+      <!-- الكارت 1: Report Configuration -->
+      <div class="radsafe-card mb-3">
+        <h6 class="fw-bold mb-1">Report Configuration</h6>
+        <p class="small mb-3" style="color: var(--text-muted);">Choose your audience and scope. Available fields follow the selected report type.</p>
+
+        <!-- كروت اختيار نوع التقرير الثلاثة -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="report-type-card selected" data-report-type="Examination Dose Report" onclick="selectReportType(this)">
+              <div class="fw-bold small mb-2" style="color: var(--text-main);">Examination Dose Report</div>
+              <div class="mb-2" style="font-size: 12px; color: var(--text-muted);">Medical Physicist</div>
+              <div style="font-size: 11px; color: var(--primary-color); font-weight: 500;">One examination</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="report-type-card" data-report-type="Patient Dose Summary" onclick="selectReportType(this)">
+              <div class="fw-bold small mb-2" style="color: var(--text-main);">Patient Dose Summary</div>
+              <div class="mb-2" style="font-size: 12px; color: var(--text-muted);">Patient</div>
+              <div style="font-size: 11px; color: var(--primary-color); font-weight: 500;">Group of Examinations — One Patient</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="report-type-card" data-report-type="Dose Analytics & DRL Report" onclick="selectReportType(this)">
+              <div class="fw-bold small mb-2" style="color: var(--text-main);">Dose Analytics & DRL Report</div>
+              <div class="mb-2" style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">Medical Physicist /<br>Department Management</div>
+              <div style="font-size: 11px; color: var(--primary-color); font-weight: 500;">Group of examinations</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- الحالة 1: Examination Dose Report (One examination)        -->
+        <!-- ========================================================= -->
+        <div id="config-exam-dose">
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="report-field-label">Patient selection</label>
+              <select id="rep-patient-select" class="form-select report-field-box">
+                <option value="PT-0001">PT-0001</option>
+                <option value="PT-0002">PT-0002</option>
+                <option value="PT-0003">PT-0003</option>
+                <option value="PT-0004">PT-0004</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">Examination selection</label>
+              <select id="rep-exam-select" class="form-select report-field-box">
+                <option value="EX-0001">EX-0001</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">Institution name</label>
+              <div class="report-field-box">Demo Hospital A</div>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="report-field-label">Examination date</label>
+              <div class="report-field-box">Not Available</div>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">Scanner / protocol</label>
+              <div class="report-field-box">Not Available / Not Available</div>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">Body region</label>
+              <div class="report-field-box">Not Available</div>
+            </div>
+          </div>
+
+          <div class="mb-3" style="font-size: 11px; color: var(--text-muted); line-height: 1.8;">
+            <div>One-examination scope · Source information and technical sections follow the selected examination.</div>
+            <div>DRL context is omitted: no compatible measurements or documented reference are available.</div>
+          </div>
+
+          <div class="row g-3 align-items-end mb-4">
+            <div class="col-md-4">
+              <label class="report-field-label">Report Language</label>
+              <div class="report-field-box muted-box">English · Additional languages not configured</div>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">Output Format</label>
+              <div class="report-field-box">PDF</div>
+            </div>
+            <div class="col-md-4 pb-2">
+              <span style="font-size: 11px; color: var(--text-muted);">Review is optional unless institutional policy requires it.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- الحالة 2: Patient Dose Summary (Group of Exams - 1 Patient)-->
+        <!-- ========================================================= -->
+        <div id="config-patient-summary" class="d-none">
+          <!-- Step 1 -->
+          <h6 class="fw-bold small mb-2">Step 1 — Select Patient</h6>
+          <div class="row g-3 mb-2">
+            <div class="col-md-4">
+              <label class="report-field-label">Search / select one patient by Patient ID</label>
+              <select id="sum-patient-select" class="form-select report-field-box" onchange="updatePatientSummarySelection()">
+                <option value="PT-0001">PT-0001</option>
+                <option value="PT-0002">PT-0002</option>
+                <option value="PT-0003">PT-0003</option>
+                <option value="PT-0004">PT-0004</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">Selected Patient ID</label>
+              <div id="sum-selected-pid-box" class="report-field-box soft-blue-box">PT-0001</div>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">Available examination history</label>
+              <div class="report-field-box soft-blue-box">1 record · 0 eligible dose datasets</div>
+            </div>
+          </div>
+          <div class="mb-4" style="font-size: 11px; color: var(--text-muted);">
+            Patient identity follows institutional privacy policy. Changing patient clears all examination selections.
+          </div>
+
+          <!-- Step 2 -->
+          <h6 class="fw-bold small mb-2">Step 2 — Select Examinations</h6>
+          <div class="d-flex align-items-center gap-3 flex-wrap mb-3">
+            <button type="button" class="btn-select-eligible" onclick="toggleSelectAllExams()">
+              Select All Eligible Examinations
+            </button>
+            <span style="font-size: 11px; color: var(--text-muted);">0 eligible · Incomplete records may be included manually</span>
+          </div>
+
+          <div class="table-responsive mb-3">
+            <table class="table align-middle mb-0" style="font-size: 12px;">
+              <thead>
+                <tr>
+                  <th class="py-2" style="width: 40px;"></th>
+                  <th class="py-2">Examination</th>
+                  <th class="py-2">Date</th>
+                  <th class="py-2">Body Region</th>
+                  <th class="py-2">Protocol</th>
+                  <th class="py-2">Availability Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="py-3 text-center">
+                    <input type="checkbox" class="form-check-input exam-select-cb" id="cb-ex-0001" onchange="updateStep3Summary()">
+                  </td>
+                  <td class="py-3">
+                    <div class="fw-semibold" style="color: var(--text-main);">EX-0001</div>
+                    <div id="sum-table-pid" style="font-size: 11px; color: var(--text-muted);">PT-0001</div>
+                  </td>
+                  <td class="py-3" style="color: var(--text-muted);">Not Available</td>
+                  <td class="py-3" style="color: var(--text-muted);">Not Available</td>
+                  <td class="py-3" style="color: var(--text-muted);">Not Available</td>
+                  <td class="py-3" style="color: var(--text-muted);">Incomplete · no RDSR</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mb-4" style="font-size: 11px; line-height: 1.8;">
+            <div id="sum-selected-status-text" class="fw-semibold" style="color: var(--text-main);">
+              No examinations selected. 0 eligible dose datasets are available.
+            </div>
+            <div style="color: var(--text-muted);">
+              Select one or more examinations from this patient's history only. Missing data is excluded from calculations, never treated as zero.
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <h6 class="fw-bold small mb-2">Step 3 — Report Summary</h6>
+          <div class="summary-strip-box mb-4">
+            <div class="row g-3">
+              <div class="col-md-2 col-6">
+                <div class="mb-1" style="font-size: 11px; color: var(--text-muted);">Selected Patient ID</div>
+                <div id="step3-pid" class="fw-bold small" style="color: var(--text-main);">PT-0001</div>
+              </div>
+              <div class="col-md-3 col-6">
+                <div class="mb-1" style="font-size: 11px; color: var(--text-muted);">Selected Examinations</div>
+                <div id="step3-count" class="fw-bold small" style="color: var(--text-main);">0</div>
+              </div>
+              <div class="col-md-2 col-6">
+                <div class="mb-1" style="font-size: 11px; color: var(--text-muted);">Date Range</div>
+                <div class="fw-bold small" style="color: var(--text-main);">Not Available</div>
+              </div>
+              <div class="col-md-3 col-6">
+                <div class="mb-1" style="font-size: 11px; color: var(--text-muted);">Included Body Regions</div>
+                <div class="fw-bold small" style="color: var(--text-main);">Not Available</div>
+              </div>
+              <div class="col-md-2 col-12">
+                <div class="mb-1" style="font-size: 11px; color: var(--text-muted);">Data Completeness</div>
+                <div class="fw-bold small" style="color: var(--text-main);">Incomplete</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Institution / Language / Output -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="report-field-label">Institution name</label>
+              <div class="report-field-box">Demo Hospital A</div>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">Report language</label>
+              <select class="form-select report-field-box">
+                <option value="English">English</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">Output format</label>
+              <div class="report-field-box">PDF</div>
+            </div>
+          </div>
+
+          <!-- Sections to include -->
+          <div class="d-flex align-items-center gap-4 flex-wrap mb-3" style="font-size: 12px;">
+            <span class="fw-semibold" style="color: var(--text-main);">Sections to include</span>
+            <label class="d-flex align-items-center gap-2 mb-0">
+              <input type="checkbox" class="form-check-input mt-0" checked>
+              <span>Patient & examination</span>
+            </label>
+            <label class="d-flex align-items-center gap-2 mb-0">
+              <input type="checkbox" class="form-check-input mt-0" checked>
+              <span>Dose information</span>
+            </label>
+            <label class="d-flex align-items-center gap-2 mb-0 text-muted">
+              <input type="checkbox" class="form-check-input mt-0" checked disabled>
+              <span>Understanding results *</span>
+            </label>
+            <label class="d-flex align-items-center gap-2 mb-0 text-muted">
+              <input type="checkbox" class="form-check-input mt-0" checked disabled>
+              <span>Important information *</span>
+            </label>
+          </div>
+
+          <div class="mb-3" style="font-size: 11px; color: var(--text-muted);">
+            This report summarizes the selected patient's examination history. CTDIvol is never summed across examinations.
+          </div>
+
+          <div class="summary-strip-box mb-4">
+            <div class="fw-bold small mb-2" style="color: var(--text-main);">
+              Generate a longitudinal dose summary for one selected patient using multiple eligible examinations from their examination history.
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">
+              Incomplete records are identified. Patient-friendly summaries follow institutional review policy.
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- الحالة 3: Dose Analytics & DRL Report (Group of exams)    -->
+        <!-- ========================================================= -->
+        <div id="config-drl-report" class="d-none">
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="report-field-label">Start date / End date</label>
+              <select class="form-select report-field-box">
+                <option value="All dates">All dates</option>
+                <option value="Last 30 days">Last 30 days</option>
+                <option value="Last 90 days">Last 90 days</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">Scanner</label>
+              <select class="form-select report-field-box">
+                <option value="All scanners">All scanners</option>
+                <option value="Siemens SOMATOM">Siemens SOMATOM</option>
+                <option value="GE Revolution">GE Revolution</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">Protocol</label>
+              <select class="form-select report-field-box">
+                <option value="All protocols">All protocols</option>
+                <option value="Routine Head">Routine Head</option>
+                <option value="Routine Chest">Routine Chest</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="report-field-label">Body region</label>
+              <select class="form-select report-field-box">
+                <option value="All body regions">All body regions</option>
+                <option value="Head">Head</option>
+                <option value="Chest">Chest</option>
+                <option value="Abdomen">Abdomen</option>
+                <option value="Pelvis">Pelvis</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">DRL reference source</label>
+              <select class="form-select report-field-box">
+                <option value="No documented source selected">No documented source selected</option>
+                <option value="ICRP Publication 135">ICRP Publication 135</option>
+                <option value="ACR Diagnostic Reference Levels">ACR Diagnostic Reference Levels</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">CTDI phantom type</label>
+              <select class="form-select report-field-box">
+                <option value="Not selected">Not selected</option>
+                <option value="16 cm (Head)">16 cm (Head)</option>
+                <option value="32 cm (Body)">32 cm (Body)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-3 align-items-end mb-3">
+            <div class="col-md-4">
+              <label class="report-field-label">Patient Category</label>
+              <select class="form-select report-field-box" style="color: var(--text-muted);">
+                <option value="Not selected">Not selected</option>
+                <option value="Adult">Adult</option>
+                <option value="Pediatric">Pediatric</option>
+              </select>
+            </div>
+            <div class="col-md-8 pb-2">
+              <span style="font-size: 11px; color: var(--text-muted);">Compatible region, protocol, patient category and phantom are required.</span>
+            </div>
+          </div>
+
+          <div class="mb-3" style="font-size: 11px; color: var(--text-muted); line-height: 1.8;">
+            <div>Group of examinations · Compatible, available measurements only; missing values are excluded, never zero.</div>
+            <div>DRL comparison requires an appropriate cohort, phantom and documented source. No individual pass/fail.</div>
+          </div>
+
+          <div class="row g-3 align-items-end mb-4">
+            <div class="col-md-4">
+              <label class="report-field-label">Report Language</label>
+              <div class="report-field-box muted-box">English · Additional languages not configured</div>
+            </div>
+            <div class="col-md-4">
+              <label class="report-field-label">Output Format</label>
+              <div class="report-field-box">PDF</div>
+            </div>
+            <div class="col-md-4 pb-2">
+              <span style="font-size: 11px; color: var(--text-muted);">Review is optional unless institutional policy requires it.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- الفوتر الداخلي للكارت وزرار Generate Preview -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 pt-2">
+          <span style="font-size: 12px; color: var(--text-muted);">
+            Preview generation does not save, approve or export a report.
+          </span>
+          <button type="button" class="btn-generate-preview" onclick="openReportPreview()">
+            Generate Preview
+          </button>
+        </div>
+      </div>
+
+      <!-- الكارت 2: بانر Demonstration data -->
+      <div class="demo-banner d-flex align-items-start gap-3 mb-3">
+        <i class="bi bi-shield-check fs-5 mt-1" style="color: var(--primary-color);"></i>
+        <div>
+          <div class="fw-bold small" style="color: var(--text-main);">Demonstration data · HSP-001 only</div>
+          <div style="font-size: 12px; color: var(--text-muted);">
+            Placeholder records only · No processed RDSR data. Missing CTDIvol and DLP are shown as Not Available.
+          </div>
+        </div>
+      </div>
+
+      <!-- الكارت 3: جدول Generated Reports -->
+      <div class="radsafe-card mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold mb-0">Generated Reports</h6>
+          <span id="generated-reports-count" class="badge px-3 py-2" style="background-color: #f1f5f9; color: var(--text-muted); font-weight: 500;">
+            0 reports
+          </span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0" style="font-size: 12px;">
+            <thead>
+              <tr>
+                <th class="py-2">Report Title</th>
+                <th class="py-2">Report Type</th>
+                <th class="py-2">Patient / Exam or Group</th>
+                <th class="py-2">Generated By</th>
+                <th class="py-2">Generated Date</th>
+                <th class="py-2">Review Status</th>
+                <th class="py-2 text-end pe-3">Action</th>
+              </tr>
+            </thead>
+            <tbody id="generated-reports-tbody">
+              <tr id="empty-reports-row">
+                <td colspan="7" class="text-center py-4 fw-medium" style="color: var(--text-main);">
+                  No reports generated yet · Configure a report, generate a preview, then save or export.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- الفوتر السفلي -->
+    <footer class="page-footer">
+      <span>RADSAFE · CT Dose Monitoring System</span>
+      <span>Demo Hospital A / HSP-001</span>
+    </footer>
+  </div>
+
+  <!-- نافذة معاينة التقرير (Preview Modal) -->
+  <div class="modal fade" id="reportPreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow" style="border-radius: 14px;">
+        <div class="modal-header border-bottom px-4 py-3">
+          <div>
+            <h6 class="modal-title fw-bold mb-0" id="modal-report-title">Examination Dose Report</h6>
+            <small style="color: var(--text-muted);">Demo Hospital A (HSP-001) · PDF Preview</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" style="font-size: 13px;">
+          <div class="p-3 mb-3 rounded" style="background-color: #f8fafc; border: 1px solid #e2e8f0;">
+            <div class="row g-2">
+              <div class="col-6"><strong>Report Type:</strong> <span id="prev-type">Examination Dose Report</span></div>
+              <div class="col-6"><strong>Scope / Target:</strong> <span id="prev-target">PT-0001 / EX-0001</span></div>
+              <div class="col-6"><strong>Institution:</strong> Demo Hospital A (HSP-001)</div>
+              <div class="col-6"><strong>Author:</strong> Medical Physicist 1 (MP-001)</div>
+            </div>
+          </div>
+          <p class="small text-muted mb-2"><strong>Dose Summary:</strong> CTDIvol: Not Available · DLP: Not Available · Effective Dose: Not Available</p>
+          <p class="small text-muted mb-0">Academic MVP · Placeholder demonstration output. No clinical decision-making.</p>
+        </div>
+        <div class="modal-footer border-top px-4 py-3">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn-generate-preview py-2 px-3" onclick="saveGeneratedReport()">Save & Export PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+:root {
+    /* ألوان تصميم فيجما الحقيقية بتاعتكم */
+    --primary-color: #2860F5;       /* الأزرق الأساسي للأزرار */
+    --primary-hover: #2864E8;       /* درجة الأزرق التانية */
+    --primary-light: #BFD8FF;       /* الأزرق الفاتح للـ Active state */
+    
+    --navy-dark: #0A1B36;           /* الكحلي الغامق */
+    --navy-medium: #112744;
+    --navy-light: #23364F;
+  
+    --bg-main: #F5F8FC;             /* خلفية الصفحة الفاتحة */
+    --bg-surface: #FFFFFF;          /* خلفية الكروت الأبيض */
+    
+    --text-main: #142842;           /* لون النصوص الأساسية (كحلي غامق) */
+    --text-muted: #8399B7;          /* لون النصوص الفرعية */
+    --border-color: #B6C6DD;        /* لون الحدود والفواصل */
+  
+    /* ألوان الحالات (Status Chips) */
+    --status-success-bg: #dcfce7;
+    --status-success-text: #166534;
+    --status-warning-bg: #fef9c3;
+    --status-warning-text: #854d0e;
+    --status-error-bg: #fee2e2;
+    --status-error-text: #991b1b;
+  
+    /* الخط والمقاسات */
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --sidebar-width: 260px;
+    --topbar-height: 64px;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-main);
+    font-family: var(--font-family);
+    color: var(--text-main);
+  }

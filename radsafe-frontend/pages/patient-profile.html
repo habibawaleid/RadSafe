@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RADSAFE - Patient Profile</title>
+  
+  <!-- استدعاء خط Inter من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- ملفات التنسيق الخاصة بـ RADSAFE -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+
+  <style>
+    .btn-radsafe-action {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 11px 28px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-color 0.2s;
+    }
+    .btn-radsafe-action:hover {
+      background-color: var(--primary-hover);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- القائمة الجانبية (Sidebar) -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="../assets/icons/logo.svg" alt="" width="28" height="28" onerror="this.style.display='none'">
+      <div class="sidebar-logo-text">
+        <div class="sidebar-logo-title">RADSAFE</div>
+        <div class="sidebar-logo-sub">CT Dose Monitoring</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section-label">WORKSPACE</div>
+
+    <nav class="nav flex-column">
+      <a class="nav-link" href="dashboard.html">
+        <i class="bi bi-grid"></i>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-link" href="upload.html">
+        <i class="bi bi-upload"></i>
+        <span>Upload / Sync</span>
+      </a>
+      <a class="nav-link active" href="patient.html">
+        <i class="bi bi-people"></i>
+        <span>Patients & Exams</span>
+      </a>
+      <a class="nav-link" href="drl.html">
+        <i class="bi bi-hash"></i>
+        <span>DRL Comparison</span>
+      </a>
+      <a class="nav-link" href="reports.html">
+        <i class="bi bi-file-earmark-text"></i>
+        <span>Reports</span>
+      </a>
+    </nav>
+
+    <!-- أسفل القائمة الجانبية -->
+    <div class="sidebar-footer">
+      <div class="hospital-box">
+        <div class="small d-flex align-items-center gap-1" style="color: var(--text-muted); font-size: 11px;">
+          <i class="bi bi-shield-check"></i> Hospital-scoped workspace
+        </div>
+        <div class="fw-semibold small text-white mt-1">Demo Hospital A</div>
+      </div>
+      <div class="px-1" style="font-size: 11px; color: var(--text-muted);">HSP-001 · Medical Physicist</div>
+      <a href="../index.html" onclick="logout()" class="sidebar-logout">
+        <i class="bi bi-person"></i>
+        <span>Profile / Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <div class="main-wrapper">
+    <!-- الشريط العلوي (Topbar) -->
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon-box">
+          <i class="bi bi-shield-check fs-5"></i>
+        </div>
+        <div>
+          <div class="fw-bold small">Demo Hospital A</div>
+          <div style="font-size: 11px; color: var(--text-muted);">Hospital ID: HSP-001</div>
+        </div>
+      </div>
+
+      <div class="manual-badge">● Manual Upload</div>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="text-center">
+          <i class="bi bi-person fs-5" style="color: var(--primary-color);"></i>
+          <div style="font-size: 10px; color: var(--text-muted);">Medical Physicist</div>
+        </div>
+        <div>
+          <div class="fw-bold small">Medical Physicist 1</div>
+          <div style="font-size: 11px; color: var(--text-muted);">User ID: MP-001</div>
+        </div>
+        <i class="bi bi-chevron-down small text-muted ms-1"></i>
+      </div>
+    </header>
+
+    <!-- محتوى الصفحة -->
+    <main class="content-area">
+      <!-- رابط الرجوع وعنوان الصفحة -->
+      <div class="mb-4">
+        <a href="patient.html" class="small fw-medium text-decoration-none d-inline-block mb-2" style="color: var(--primary-color);">
+          ← Back to Patients & Exams
+        </a>
+        <h1 class="page-main-title mb-0">Patient Profile</h1>
+      </div>
+
+      <!-- الكارت 1: Patient information -->
+      <div class="radsafe-card mb-3">
+        <h6 class="fw-bold mb-4">Patient information</h6>
+        <div class="row g-3">
+          <div class="col-md-3 col-6">
+            <div class="mb-1" style="font-size: 12px; color: var(--text-muted);">Patient ID</div>
+            <div id="profile-patient-id" class="fw-bold fs-6" style="color: var(--text-main);">PT-0001</div>
+          </div>
+          <div class="col-md-2 col-6">
+            <div class="mb-1" style="font-size: 12px; color: var(--text-muted);">Date of Birth</div>
+            <div id="profile-dob" class="fw-semibold small" style="color: var(--text-main);">Not Available</div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="mb-1" style="font-size: 12px; color: var(--text-muted);">Age at Selected Exam</div>
+            <div id="profile-age" class="fw-semibold small" style="color: var(--text-main);">Not Available</div>
+          </div>
+          <div class="col-md-2 col-6">
+            <div class="mb-1" style="font-size: 12px; color: var(--text-muted);">Sex</div>
+            <div id="profile-sex" class="fw-semibold small" style="color: var(--text-main);">Not Available</div>
+          </div>
+          <div class="col-md-2 col-12">
+            <div class="mb-1" style="font-size: 12px; color: var(--text-muted);">Institution</div>
+            <div id="profile-institution" class="fw-semibold small" style="color: var(--text-main);">Demo Hospital A</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- الكارت 2: Cumulative Estimated Effective Dose (mSv) -->
+      <div class="radsafe-card mb-3">
+        <h6 class="fw-bold mb-3">Cumulative Estimated Effective Dose (mSv)</h6>
+        <div class="row align-items-center mb-3">
+          <div class="col-md-5">
+            <div id="cumulative-dose-val" class="fw-bold" style="font-size: 26px; color: var(--text-muted);">
+              Not Available
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="small fw-medium mb-1" style="color: var(--text-muted);">
+              0 of 1 examinations included · Calculation unavailable
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">
+              Incomplete · No valid estimate can be calculated from the current record.
+            </div>
+          </div>
+        </div>
+        <div style="font-size: 11px; color: var(--text-muted);">
+          Estimate only, not a precise individual risk assessment. When available, the sum includes only valid examination estimates; missing records are excluded and disclosed.
+        </div>
+      </div>
+
+      <!-- الكارت 3: Examination history -->
+      <div class="radsafe-card mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold mb-0">Examination history</h6>
+          <span style="font-size: 12px; color: var(--text-muted);">1 demo record · Date unavailable</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 small">
+            <thead>
+              <tr>
+                <th class="py-2">Examination / Date</th>
+                <th class="py-2">Body Region</th>
+                <th class="py-2">CTDIvol (mGy)</th>
+                <th class="py-2">DLP (mGy·cm)</th>
+                <th class="py-2">Estimated Effective Dose (mSv)</th>
+                <th class="py-2 text-end pe-3">Action</th>
+              </tr>
+            </thead>
+            <tbody id="exam-history-tbody">
+              <tr>
+                <td class="py-3">
+                  <div class="fw-semibold" style="color: var(--text-main);">EX-0001</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">Not Available</div>
+                </td>
+                <td class="py-3" style="color: var(--text-muted);">Not Available</td>
+                <td class="py-3" style="color: var(--text-muted);">Not Available</td>
+                <td class="py-3" style="color: var(--text-muted);">Not Available</td>
+                <td class="py-3" style="color: var(--text-muted);">Not Available</td>
+                <td class="py-3 text-end">
+                  <a href="exam-details.html?examId=EX-0001&patientId=PT-0001" id="view-exam-details-link" class="text-decoration-none fw-medium" style="color: var(--primary-color);">
+                    View Details →
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- شريط الزرار السفلي -->
+      <div class="d-flex align-items-center gap-3 flex-wrap mb-4">
+        <a href="reports.html?patient=PT-0001" id="generate-summary-btn" class="btn-radsafe-action">
+          Generate Patient Dose Summary
+        </a>
+        <span class="small" style="color: var(--text-muted);">
+          Opens Reports with the patient selected; choose one examination for the MVP summary.
+        </span>
+      </div>
+    </main>
+
+    <!-- الفوتر السفلي -->
+    <footer class="page-footer">
+      <span>RADSAFE · CT Dose Monitoring System</span>
+      <span>Demo Hospital A / HSP-001</span>
+    </footer>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/patient-profile.js"></script>
+
+  <!-- سكريبت قراءة Patient ID من الرابط وتحديث الصفحة ديناميكياً -->    
+</body>
+</html>

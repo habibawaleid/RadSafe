@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RADSAFE - Hospitals</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+
+  <style>
+    .admin-sidebar .nav-link.active {
+      background-color: #1e3354 !important;
+      color: #ffffff !important;
+    }
+
+    .admin-topbar-badge {
+      background-color: #edf2f8;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 20px;
+      border-radius: 999px;
+    }
+
+    .btn-primary-radsafe {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 115px;
+      transition: background-color 0.2s;
+    }
+    .btn-primary-radsafe:hover {
+      background-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-cancel-radsafe {
+      background-color: #ffffff;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 24px;
+      min-width: 105px;
+      transition: background-color 0.2s;
+    }
+    .btn-cancel-radsafe:hover {
+      background-color: #f8fafc;
+    }
+
+    .filter-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .filter-input-box {
+      position: relative;
+    }
+    .filter-input-box input {
+      padding-right: 34px;
+      font-size: 13px;
+      border-color: #e2e8f0;
+      border-radius: 8px;
+      height: 38px;
+    }
+    .filter-input-box i {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .filter-select {
+      font-size: 13px;
+      border-color: #e2e8f0;
+      border-radius: 8px;
+      height: 38px;
+      color: var(--text-main);
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 16px;
+      border-radius: 999px;
+      min-width: 78px;
+      text-align: center;
+    }
+    .status-pill.active {
+      background-color: #e6f6ec;
+      color: #15803d;
+    }
+    .status-pill.inactive {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .admin-table thead th {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: #64748b;
+      text-transform: uppercase;
+      border-bottom: 1px solid #eef2f6;
+      padding: 12px 8px;
+      background-color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .admin-table tbody td {
+      font-size: 13px;
+      color: var(--text-main);
+      padding: 16px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    /* الأزرار مفرودة جنب بعض في صف واحد */
+    .actions-inline-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      white-space: nowrap;
+    }
+
+    .action-link {
+      color: var(--primary-color);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .action-link:hover {
+      text-decoration: underline;
+    }
+
+    /* تنسيق المودال المطابق لفيجما */
+    .radsafe-modal-content {
+      border: none;
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+    }
+
+    .modal-close-square {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .modal-close-square:hover {
+      background-color: #f8fafc;
+    }
+
+    .modal-field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .modal-input {
+      font-size: 13px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text-main);
+    }
+    .modal-input::placeholder {
+      color: #94a3b8;
+    }
+    .modal-input:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(40, 96, 245, 0.1);
+    }
+    .modal-input[readonly] {
+      background-color: #ffffff;
+      color: #64748b;
+    }
+
+    .modal-input.input-error {
+      border-color: #dc2626 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08) !important;
+    }
+
+    .modal-helper-text {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 5px;
+      display: block;
+    }
+
+    .isolation-note-box {
+      background-color: #f4f7fb;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .modal-validation-error {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #dc2626;
+      margin-top: 8px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- القائمة الجانبية للأدمن -->
+  <aside class="sidebar admin-sidebar">
+    <div class="sidebar-logo">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3L6 8.2V17.5C6 25.3 11.1 32.5 18 34.5C24.9 32.5 30 25.3 30 17.5V8.2L18 3Z" fill="#2860F5"/>
+        <circle cx="18" cy="18" r="5.5" fill="#061428"/>
+      </svg>
+      <div class="sidebar-logo-text">
+        <div class="sidebar-logo-title">RADSAFE</div>
+        <div class="sidebar-logo-sub">CT Dose Monitoring</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section-label">WORKSPACE</div>
+
+    <nav class="nav flex-column">
+      <a class="nav-link" href="admin-dashboard.html">
+        <i class="bi bi-grid"></i>
+        <span>Overview</span>
+      </a>
+      <a class="nav-link" href="admin-users.html">
+        <i class="bi bi-file-text"></i>
+        <span>User Accounts</span>
+      </a>
+      <a class="nav-link active" href="admin-hospitals.html">
+        <i class="bi bi-graph-up"></i>
+        <span>Hospitals</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="pt-3 border-top border-secondary border-opacity-25">
+        <div class="px-2 text-white" style="font-size: 12px; font-weight: 500;">
+          System administration
+        </div>
+        <div class="px-2 mb-3" style="font-size: 11px; color: #94a3b8;">
+          System Admin · ADM-001
+        </div>
+        <a href="../index.html" onclick="localStorage.removeItem('radsafe_user')" class="sidebar-logout">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Sign out</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="fw-bold" style="font-size: 15px; color: var(--text-main);">
+        System Admin Dashboard
+      </div>
+      <div class="admin-topbar-badge">System Admin · ADM-001</div>
+    </header>
+
+    <main class="content-area">
+      <!-- العنوان + زرار Add Hospital -->
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+          <h1 class="page-main-title mb-1">Hospitals</h1>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            Manage demo hospitals and their assigned Medical Physicists.
+          </p>
+        </div>
+        <button type="button" class="btn-primary-radsafe" onclick="openAddHospitalModal()">
+          <i class="bi bi-plus-lg"></i>
+          <span>Add Hospital</span>
+        </button>
+      </div>
+
+      <!-- كارت البحث والفلترة -->
+      <div class="radsafe-card mb-4">
+        <div class="row g-3">
+          <div class="col-lg-9">
+            <label class="filter-label">Search by Hospital ID or Hospital Name</label>
+            <div class="filter-input-box">
+              <input type="text" id="search-hospital-input" class="form-control" placeholder="Search Hospital ID or Hospital Name">
+              <i class="bi bi-search"></i>
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <label class="filter-label">Status</label>
+            <select id="filter-hospital-status" class="form-select filter-select">
+              <option value="all">All statuses</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- كارت جدول Demo hospitals -->
+      <div class="radsafe-card mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold mb-0" style="color: var(--text-main);">Demo hospitals</h6>
+          <span id="hospitals-summary-top" style="font-size: 12px; color: var(--text-muted);">2 hospitals · 2 active</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table admin-table mb-0">
+            <thead>
+              <tr>
+                <th>HOSPITAL ID</th>
+                <th>HOSPITAL NAME</th>
+                <th>ASSIGNED MEDICAL PHYSICIST</th>
+                <th>ASSIGNED USERS</th>
+                <th>HOSPITAL STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="hospitals-table-body">
+              <!-- يتم ملؤه ديناميكياً -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center pt-3 mt-2 border-top" style="font-size: 11px; color: var(--text-muted);">
+          <span id="hospitals-showing-text">Showing 1–2 of 2 hospitals</span>
+          <span>Inactive hospitals can be reactivated.</span>
+        </div>
+      </div>
+
+      <!-- كارت Hospital isolation & record retention -->
+      <div class="radsafe-card mb-3">
+        <h6 class="fw-bold mb-2" style="color: var(--text-main);">Hospital isolation & record retention</h6>
+        <p class="mb-2" style="font-size: 13px; color: var(--text-main);">
+          A Medical Physicist belongs to only one hospital. Access is limited to that hospital's records; data remains isolated.
+        </p>
+        <p class="mb-1" style="font-size: 12px; color: var(--text-muted);">
+          Hospitals with examination records cannot be deleted. Deactivate them instead to retain their examination history.
+        </p>
+        <p class="mb-0" style="font-size: 12px; color: var(--text-muted);">
+          Assignment is optional at creation. Only unassigned Medical Physicists are available for a new hospital.
+        </p>
+      </div>
+
+      <div style="font-size: 11px; color: var(--text-muted);">
+        RADSAFE MVP · 2 demo hospitals · 1 assigned user per hospital
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       Modal 1: Add Hospital / Edit Hospital
+       ========================================================= -->
+  <div class="modal fade" id="hospitalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 560px;">
+      <div class="modal-content radsafe-modal-content">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h4 class="fw-bold mb-1" id="hospitalModalTitle" style="font-size: 20px; color: var(--text-main);">Add Hospital</h4>
+            <p class="mb-0" id="hospitalModalSubtitle" style="font-size: 12px; color: #64748b;">
+              Create a hospital and optionally assign a Medical Physicist.
+            </p>
+          </div>
+          <button type="button" class="modal-close-square" data-bs-dismiss="modal" aria-label="Close">
+            <i class="bi bi-x-lg" style="font-size: 11px;"></i>
+          </button>
+        </div>
+
+        <form id="hospitalForm" novalidate>
+          <input type="hidden" id="edit-hospital-index" value="-1">
+
+          <div class="mb-3">
+            <label for="modal-hospital-name" class="modal-field-label">Hospital Name *</label>
+            <input type="text" id="modal-hospital-name" class="form-control modal-input" placeholder="Enter hospital name">
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label for="modal-hospital-id" class="modal-field-label">Hospital ID *</label>
+              <input type="text" id="modal-hospital-id" class="form-control modal-input" placeholder="e.g. HSP-003">
+            </div>
+            <div class="col-md-6">
+              <label for="modal-hospital-status" class="modal-field-label">Status *</label>
+              <select id="modal-hospital-status" class="form-select modal-input">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+              <span class="modal-helper-text">Status options: Active / Inactive</span>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="modal-hospital-physicist" class="modal-field-label">Assign Medical Physicist (optional)</label>
+            <select id="modal-hospital-physicist" class="form-select modal-input"></select>
+            <span class="modal-helper-text" id="physicist-availability-note">
+              No unassigned Medical Physicists available.
+            </span>
+            <span class="modal-helper-text" id="physicist-mapping-note">
+              MP-001 &rarr; Demo Hospital A · MP-002 &rarr; Demo Hospital B
+            </span>
+          </div>
+
+          <div class="isolation-note-box mb-3">
+            A Medical Physicist cannot be assigned to multiple hospitals.<br>
+            Hospital records remain isolated.
+          </div>
+
+          <span id="hospital-validation-msg" class="modal-validation-error d-none mb-3">
+            Complete required fields. Hospital ID and Name must be unique.
+          </span>
+
+          <div class="d-flex justify-content-between align-items-center pt-2">
+            <span style="font-size: 11px; color: #64748b;">* Required fields</span>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-cancel-radsafe" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn-primary-radsafe">Save Hospital</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       Modal 2: Assigned user · <HSP_ID> (View Assigned Users)
+       ========================================================= -->
+  <div class="modal fade" id="assignedUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+      <div class="modal-content radsafe-modal-content">
+        <h4 class="fw-bold mb-3" id="assignedUserModalTitle" style="font-size: 20px; color: var(--text-main);">
+          Assigned user · HSP-001
+        </h4>
+        <div id="assignedUserModalBody" style="font-size: 13px; color: #64748b; line-height: 1.9;" class="mb-4"></div>
+        <div class="d-flex justify-content-end pt-2">
+          <button type="button" class="btn-primary-radsafe" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       Modal 3: تأكيد Deactivate / Reactivate للمستشفى
+       ========================================================= -->
+  <div class="modal fade" id="confirmHospitalStatusModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 540px;">
+      <div class="modal-content radsafe-modal-content">
+        <h4 class="fw-bold mb-3" id="confirmHospStatusTitle" style="font-size: 20px; color: var(--text-main);">
+          Deactivate HSP-001?
+        </h4>
+        <p class="mb-3" id="confirmHospStatusBody" style="font-size: 13px; color: #64748b; line-height: 1.6;">
+          Suspend access to Demo Hospital A for its assigned Medical Physicist. No records will be transferred between hospitals.
+        </p>
+        <p class="mb-4" style="font-size: 12.5px; color: var(--text-main); font-weight: 500;">
+          No permanent deletion. Examination history is retained.
+        </p>
+        <div class="d-flex justify-content-end gap-2 pt-2">
+          <button type="button" class="btn-cancel-radsafe" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn-primary-radsafe" id="confirmHospStatusBtn">Deactivate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       Modal 4: تأكيد النجاح (Hospital updated)
+       ========================================================= -->
+  <div class="modal fade" id="hospitalUpdatedModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+      <div class="modal-content radsafe-modal-content">
+        <h4 class="fw-bold mb-3" style="font-size: 20px; color: var(--text-main);">
+          Hospital updated
+        </h4>
+        <p class="mb-4" id="hospitalUpdatedBody" style="font-size: 13px; color: #64748b; line-height: 1.6;">
+          HSP-001 deactivated. Examination history retained.
+        </p>
+        <div class="d-flex justify-content-end pt-2">
+          <button type="button" class="btn-primary-radsafe" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/admin-hospitals.js"></script>
+  
+</body>
+</html>
